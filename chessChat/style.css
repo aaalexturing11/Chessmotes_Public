@@ -1,0 +1,48 @@
+#emote-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-size: 24px;
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  #emote-menu {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  #emote-menu img {
+    width: 40px;
+    margin: 5px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  #emote-menu img:hover {
+    transform: scale(1.2);
+  }
+  
+  .emote-popup {
+    position: fixed;
+    bottom: 120px;
+    right: 20px;
+    width: 64px;
+    z-index: 10000;
+    opacity: 1;
+    transition: all 1s ease-out;
+  }
+  

@@ -1,0 +1,352 @@
+/* ChessEmotes Popup Styles - Consistent with in-game UI */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  min-height: 400px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #2d2d2d 0%, #1a1a1a 100%);
+  color: #fff;
+}
+
+.popup-container {
+  padding: 16px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  margin-bottom: 4px;
+}
+
+.header .subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.section.hidden {
+  display: none;
+}
+
+.user-info {
+  background: rgba(81, 80, 76, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hidden { display: none !important; }
+
+
+.user-info::before {
+  content: '👤';
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section-title .hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  font-weight: normal;
+}
+
+/* Emote Grids */
+.emote-grid {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 12px;
+}
+
+.default-grid {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  min-height: 120px;
+}
+
+.all-grid {
+  grid-template-columns: repeat(4, 1fr);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Emote Slot */
+.emote-slot {
+  aspect-ratio: 1;
+  background: rgba(81, 80, 76, 0.4);
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.emote-slot:hover {
+  background: rgba(81, 80, 76, 0.6);
+  border-color: rgba(255,255,255,0.4);
+  transform: scale(1.05);
+}
+
+.emote-slot.filled {
+  border-style: solid;
+  border-color: rgba(255,255,255,0.3);
+  cursor: grab;
+}
+
+.emote-slot.filled:active {
+  cursor: grabbing;
+}
+
+.emote-slot.drag-over {
+  background: rgba(100, 200, 100, 0.3);
+  border-color: #4CAF50;
+  transform: scale(1.08);
+}
+
+.emote-slot.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.emote-slot img,
+.emote-slot video {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.emote-slot .slot-number {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.emote-slot .remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  background: #e74c3c;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.emote-slot:hover .remove-btn {
+  display: flex;
+}
+
+/* All emotes grid items */
+.emote-item {
+  aspect-ratio: 1;
+  background: rgba(81, 80, 76, 0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.emote-item:hover {
+  background: rgba(81, 80, 76, 0.7);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.emote-item:active {
+  cursor: grabbing;
+}
+
+.emote-item.in-defaults {
+  opacity: 0.4;
+  border-color: #4CAF50;
+}
+
+.emote-item img,
+.emote-item video {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(145deg, #4CAF50, #388E3C);
+  color: white;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(81, 80, 76, 0.5);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(81, 80, 76, 0.7);
+}
+
+/* Status Message */
+.status {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.status.success {
+  background: rgba(76, 175, 80, 0.2);
+  border: 1px solid #4CAF50;
+  color: #81C784;
+}
+
+.status.error {
+  background: rgba(244, 67, 54, 0.2);
+  border: 1px solid #f44336;
+  color: #E57373;
+}
+
+.status.hidden {
+  display: none;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 20px auto;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#loading {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+#loading p {
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+}
+
+/* Login Prompt */
+#login-prompt {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+#login-prompt a {
+  color: #64B5F6;
+  text-decoration: none;
+}
+
+#login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* Scrollbar */
+.all-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.all-grid::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 3px;
+}
+
+.all-grid::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+
+.all-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Finalizar autenticación</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 2em 2.5em;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.8em 2em;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+      margin-top: 1.5em;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>¡Autenticación casi lista!</h2>
+    <p>Haz clic en el botón para finalizar el proceso y volver a la extensión.</p>
+    <button id="continueBtn">Continuar</button>
+  </div>
+  <script>
+    // Extrae los parámetros relevantes de la URL
+    function getQueryParams() {
+      const params = {};
+      window.location.search.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
+        params[key] = decodeURIComponent(value);
+      });
+      return params;
+    }
+
+    // Fallback: obtener extensionId del servidor si no está en URL
+    async function getExtensionIdFromServer() {
+      try {
+        const response = await fetch('/extension-id');
+        const data = await response.json();
+        return data.extensionId;
+      } catch (e) {
+        console.error('Failed to fetch extensionId from server:', e);
+        return null;
+      }
+    }
+
+    // Mostrar estado inicial
+    const params = getQueryParams();
+    const statusEl = document.createElement('p');
+    statusEl.id = 'status';
+    statusEl.style.color = '#666';
+    statusEl.style.fontSize = '0.9em';
+    document.querySelector('.container').appendChild(statusEl);
+
+    if (params.username) {
+      statusEl.textContent = `Usuario: ${params.username}`;
+    }
+
+    document.getElementById('continueBtn').addEventListener('click', async function() {
+      const btn = this;
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+
+      try {
+        // Usa extensionId del query string o lo obtiene del servidor
+        let extensionId = params.extensionId;
+        
+        if (!extensionId || extensionId === 'undefined' || extensionId === 'null') {
+          console.log('extensionId not in URL, fetching from server...');
+          extensionId = await getExtensionIdFromServer();
+        }
+
+        if (!extensionId || extensionId === 'undefined' || extensionId === 'null') {
+          throw new Error('No se pudo determinar el ID de la extensión. Asegúrate de que EXTENSION_ID esté configurado en el servidor.');
+        }
+
+        // Quita extensionId de los params para no pasarlo dos veces
+        const urlParams = {...params};
+        delete urlParams.extensionId;
+
+        let url = `chrome-extension://${extensionId}/oauth-success.html`;
+        const query = Object.keys(urlParams)
+          .filter(k => urlParams[k] && urlParams[k] !== 'undefined')
+          .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(urlParams[k])}`)
+          .join('&');
+        if (query) url += '?' + query;
+
+        console.log('Redirecting to:', url);
+        window.location.href = url;
+      } catch (error) {
+        alert(error.message);
+        btn.disabled = false;
+        btn.textContent = 'Continuar';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChessEmotes Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <h1>Chessmotes</h1>
+      <p class="subtitle">Customize Your Emotes</p>
+    </div>
+
+
+    <div id="login-prompt" class="section hidden">
+      <p style="margin-bottom: 15px;">Log in with your Chess.com account to customize your emotes.</p>
+      <button id="oauth-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+        🔐 Login with Chess.com
+      </button>
+      <p style="font-size: 12px; color: #999;">You'll be redirected to Chess.com to authorize this app.</p>
+    </div>
+
+    <div id="pending-user-confirm" class="section hidden">
+      <p style="margin-bottom: 15px;">¿Eres <span id="pending-username"></span>?</p>
+      <button id="confirm-user-btn" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">Sí, soy yo</button>
+      <button id="reject-user-btn" class="btn btn-secondary" style="width: 100%;">No</button>
+    </div>
+
+    <div id="loading" class="section hidden">
+      <div class="spinner"></div>
+      <p>Loading your emotes...</p>
+    </div>
+
+    <div id="main-content" class="section hidden">
+      <div class="user-info">
+        <span id="username">Loading...</span>
+      </div>
+
+      <div class="section-title">
+        <span> Default Emotes</span>
+        <span class="hint">(shown in-game)</span>
+      </div>
+      
+      <div id="default-emotes" class="emote-grid default-grid">
+        <!-- 6 slots for default emotes -->
+      </div>
+
+      <div class="section-title">
+        <span> All Emotes</span>
+        <span class="hint">(drag to defaults)</span>
+      </div>
+      
+      <div id="all-emotes" class="emote-grid all-grid">
+        <!-- All unlocked emotes -->
+      </div>
+
+      <div class="actions">
+        <button id="save-btn" class="btn btn-primary" disabled>Save Changes</button>
+        <button id="reset-btn" class="btn btn-secondary">Reset</button>
+      </div>
+
+      <div id="status-message" class="status hidden"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
